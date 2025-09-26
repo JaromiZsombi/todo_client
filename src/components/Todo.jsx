@@ -9,7 +9,7 @@ import { TodoSummary } from './TodoSummary';
 import { useEffect } from 'react';
 import { addTodo, deleteAllTodo, deleteTodo, doneTodo, getTodos } from '../utils';
 
-export const Todo = () => {
+export const Todo = ({setIsLoggedIn}) => {
   const [todos, setTodos] = useState(null)
 
   console.log(todos);
@@ -60,6 +60,7 @@ export const Todo = () => {
 
       </ListGroup>
       {todos && <TodoSummary todos={todos}/>}
+      <Button style={{position:"fixed", top:"5px"}} onClick={()=>setIsLoggedIn(false)}>Kijelentkezés</Button>
 
     </div>
   )
